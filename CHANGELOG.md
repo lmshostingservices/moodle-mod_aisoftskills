@@ -2,6 +2,11 @@
 
 All notable changes to mod_aisoftskills are recorded here.
 
+## [v1.5.1] - 2026-12-01
+
+### Added
+- AI Course Builder: when the course has "Pictures and voiceover" and AI voiceover is switched on for this site (LMS Labs or the site's own AI), each scene gets its voiceover (the scene, the question, each response and its consequence), included in the price shown before the build. A scene that needs more clips than were priced is left for the teacher, so the charge is never more than the approved price.
+
 ## [v1.5.0] - 2026-11-26
 
 ### Added
