@@ -1,6 +1,12 @@
 # AI Soft Skills (mod_aisoftskills)
 
-A Moodle activity for practising workplace soft skills. Each scene is one picture of a realistic moment in the chosen industry, with two possible responses. For example, a supervisor whose team is behind on its target can ask "Is there anything I can get you to help you achieve your goals faster?" or shout "Hurry up!".
+## Summary
+
+A Moodle activity for practising workplace soft skills with picture scenes, two or three responses and a workplace indicator that moves with each choice.
+
+## Description
+
+Each scene is one picture of a realistic moment in the chosen industry, with two possible responses. For example, a supervisor whose team is behind on its target can ask "Is there anything I can get you to help you achieve your goals faster?" or shout "Hurry up!".
 
 - **Better response:** confetti, a sound and a popup showing the consequence. A workplace indicator gauge (morale, motivation, productivity, trust, wellbeing, engagement, teamwork, customer satisfaction, quality or safety) animates upwards.
 - **Poorer response:** the gauge drops and the popup explains why. The learner can then try the other response. Only the first choice in each scene is marked.
