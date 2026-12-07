@@ -2748,3 +2748,16 @@
 .path-mod-aisoftskills .ss-bar > [data-action="sound"][hidden] + .ss-fullbtn {
     margin-inline-start: auto;
 }
+
+/* Text for screen readers only (Moodle 4.4 to 5.x: sr-only is deprecated from 5.0, visually-hidden is missing before it). */
+.ss-srtext {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

@@ -51,7 +51,7 @@
             {{#kpis}}
             <li class="ss-finalkpi is-{{tone}}">
                 <span class="ss-finalkpi-name">{{name}}</span>
-                <span class="ss-finalkpi-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{value}}" aria-valuetext="{{value}}, {{tonename}}" aria-label="{{name}}"><span style="width: {{value}}%;"></span></span>
+                <span class="ss-finalkpi-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{value}}" aria-valuetext="{{value}}, {{tonename}}" aria-label="{{name}}"><span style="width: {{value}}%;"></span></span>
                 <span class="ss-finalkpi-value">{{value}}</span>
                 <span class="ss-delta {{#up}}is-up{{/up}}{{^up}}is-down{{/up}}">{{change}}</span>
             </li>
@@ -80,7 +80,7 @@
         <div class="ss-rcards{{#wrong}} is-two{{/wrong}}">
             {{^onlycorrect}}
             <section class="ss-rcard {{#firstbest}}is-right{{/firstbest}}{{^firstbest}}is-wrong{{/firstbest}}">
-                <h5 class="ss-rcard-title"><span class="ss-rmark" aria-hidden="true">{{#firstbest}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{/firstbest}}{{^firstbest}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>{{/firstbest}}</span>{{#str}} recap_yours, mod_aisoftskills {{/str}}<span class="sr-only">: {{#firstbest}}{{#str}} recap_right, mod_aisoftskills {{/str}}{{/firstbest}}{{^firstbest}}{{#str}} recap_wrong, mod_aisoftskills {{/str}}{{/firstbest}}</span></h5>
+                <h5 class="ss-rcard-title"><span class="ss-rmark" aria-hidden="true">{{#firstbest}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{/firstbest}}{{^firstbest}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>{{/firstbest}}</span>{{#str}} recap_yours, mod_aisoftskills {{/str}}<span class="ss-srtext">: {{#firstbest}}{{#str}} recap_right, mod_aisoftskills {{/str}}{{/firstbest}}{{^firstbest}}{{#str}} recap_wrong, mod_aisoftskills {{/str}}{{/firstbest}}</span></h5>
                 <p class="ss-rquote" dir="auto">“{{yours}}”</p>
                 {{#firstbest}}{{#reasonlines.0}}
                 <div class="ss-rwhy"><h6><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>{{#str}} fb_whyworks, mod_aisoftskills {{/str}}</h6>{{#reasonlines}}<p dir="auto">{{.}}</p>{{/reasonlines}}</div>

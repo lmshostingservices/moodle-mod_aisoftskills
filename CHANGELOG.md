@@ -2,6 +2,12 @@
 
 All notable changes to mod_aisoftskills are recorded here.
 
+## [v1.5.2] - 2026-12-07
+
+### Changed
+- Code-quality release: passes Moodle's plugin checks (coding style, documentation comments, templates, JavaScript and automated tests). No changes to features or settings.
+- Text read only by screen readers (the live announcements, scene numbers and picture labels) is hidden with the plugin's own style, so it stays hidden on Moodle 4.4 to 5.x themes. The workplace indicators are announced as progress bars.
+
 ## [v1.5.1] - 2026-12-01
 
 ### Added

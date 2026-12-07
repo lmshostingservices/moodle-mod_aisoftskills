@@ -22,6 +22,10 @@ use mod_aisoftskills\local\byok\engine;
 use mod_aisoftskills\local\byok\prompts;
 use mod_aisoftskills\local\voiceover;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(byok::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(engine::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(lmslabs::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(requests::class)]
 /**
  * Tests Bring your own AI: scenes, pictures and voiceover on the site's own AI, with the service's checks, at no charge.
  *
@@ -33,10 +37,6 @@ use mod_aisoftskills\local\voiceover;
  * @covers     \mod_aisoftskills\local\ai\lmslabs
  * @covers     \mod_aisoftskills\local\ai\requests
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(byok::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(engine::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(lmslabs::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(requests::class)]
 final class byok_test extends \advanced_testcase {
     /** @var array Requests the mocked providers received: [url, body]. */
     private array $requests = [];

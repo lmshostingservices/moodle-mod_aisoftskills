@@ -19,6 +19,7 @@ namespace mod_aisoftskills;
 use mod_aisoftskills\local\ai\lmslabs;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(lmslabs::class)]
 /**
  * Tests for the LMS Labs connection (no network).
  *
@@ -28,7 +29,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisoftskills\local\ai\lmslabs
  */
-#[CoversClass(lmslabs::class)]
 final class lmslabs_test extends \advanced_testcase {
     /**
      * Resets the transport.

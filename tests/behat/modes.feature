@@ -36,6 +36,7 @@ Feature: Practice and test, the role line, and the optional voiceover step
     And I click on "Hurry up!" "button"
     And I should see "Try another response" in the ".ss-consequence" "css_element"
     And I click on "Try another response" "button" in the ".ss-consequence" "css_element"
+    And I wait until ".ss-dialog-backdrop" "css_element" does not exist
     And I click on "What would help you most?" "button"
     And I click on "See my results" "button" in the ".ss-consequence" "css_element"
     And I should see "Take the test" in the ".ss-summary-actions" "css_element"
@@ -47,7 +48,7 @@ Feature: Practice and test, the role line, and the optional voiceover step
     And I should see "Take the test again"
     And I click on "Next" "button" in the ".ss-slidenav" "css_element"
     And I should see "Learn from this one"
-    And I should see "What would help you most?" in the ".ss-better" "css_element"
+    And I should see "What would help you most?" in the ".ss-rcard.is-correct" "css_element"
 
   Scenario: The voiceover step is optional and says when voiceover is off
     When I am on the "Leading the team" "mod_aisoftskills > Scenes" page logged in as "teacher1"

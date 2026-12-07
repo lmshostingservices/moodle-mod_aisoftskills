@@ -21,6 +21,8 @@ use mod_aisoftskills\local\lesson;
 use mod_aisoftskills\local\manager;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(manager::class)]
+#[CoversClass(learning::class)]
 /**
  * Tests for the third, very poor response (C) and the traffic-light indicators.
  *
@@ -31,8 +33,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @covers     \mod_aisoftskills\local\manager
  * @covers     \mod_aisoftskills\local\learning
  */
-#[CoversClass(manager::class)]
-#[CoversClass(learning::class)]
 final class worst_test extends \advanced_testcase {
     /**
      * Two or three responses: one better, and with three exactly one very poor that is not the better one.

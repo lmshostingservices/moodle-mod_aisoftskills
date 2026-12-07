@@ -19,6 +19,7 @@ namespace mod_aisoftskills;
 use mod_aisoftskills\local\setuppath;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(setuppath::class)]
 /**
  * Tests for the set-up path.
  *
@@ -27,7 +28,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisoftskills\local\setuppath
  */
-#[CoversClass(setuppath::class)]
 final class setuppath_test extends \advanced_testcase {
     /**
      * Each step has one page; steps 1 to 4 share the builder page.

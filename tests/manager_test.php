@@ -19,6 +19,7 @@ namespace mod_aisoftskills;
 use mod_aisoftskills\local\manager;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(manager::class)]
 /**
  * Tests for scenes, responses and pictures.
  *
@@ -28,7 +29,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisoftskills\local\manager
  */
-#[CoversClass(manager::class)]
 final class manager_test extends \advanced_testcase {
     /**
      * A scene must have exactly two responses with one better response.

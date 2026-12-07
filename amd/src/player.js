@@ -567,7 +567,7 @@ class Player {
             chip = document.createElement('div');
             chip.className = 'ss-kpichip';
             chip.dataset.kpi = kpi;
-            chip.setAttribute('role', 'meter');
+            chip.setAttribute('role', 'progressbar');
             chip.setAttribute('aria-valuemin', '0');
             chip.setAttribute('aria-valuemax', '100');
             chip.setAttribute('aria-label', name);

@@ -32,7 +32,7 @@
         </button>
         <span class="ss-levelbadge ss-levelbadge-{{level}}">{{levelname}}</span>
         <ol class="ss-dots" data-region="dots" aria-label="{{#str}} progress, mod_aisoftskills {{/str}}">
-            {{#dots}}<li class="ss-dot" data-number="{{number}}"><span class="visually-hidden sr-only">{{number}}</span></li>{{/dots}}
+            {{#dots}}<li class="ss-dot" data-number="{{number}}"><span class="ss-srtext">{{number}}</span></li>{{/dots}}
         </ol>
         <div class="ss-kpistrip" data-region="kpis" role="group" aria-label="{{#str}} workplaceindicators, mod_aisoftskills {{/str}}">
             {{#kpis}}{{> mod_aisoftskills/kpi_chip }}{{/kpis}}

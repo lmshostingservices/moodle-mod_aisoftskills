@@ -20,6 +20,7 @@ use mod_aisoftskills\local\lesson;
 use mod_aisoftskills\local\manager;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(lesson::class)]
 /**
  * Tests for the AI prompt, reading pasted drafts and importing scenes.
  *
@@ -29,7 +30,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisoftskills\local\lesson
  */
-#[CoversClass(lesson::class)]
 final class lesson_test extends \advanced_testcase {
     /**
      * A draft with one good scene and three that must be dropped.

@@ -20,6 +20,7 @@ use mod_aisoftskills\local\catalogue;
 use mod_aisoftskills\local\learning;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(learning::class)]
 /**
  * Tests for playing scenes: first-choice marking, retries, indicators, grades and attempt limits.
  *
@@ -29,7 +30,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisoftskills\local\learning
  */
-#[CoversClass(learning::class)]
 final class learning_test extends \advanced_testcase {
     /**
      * Creates a course, a learner and an activity with scenes.

@@ -124,45 +124,63 @@ export const init = async(selector) => {
 
     // Voiceover: every missing clip, one after another; the run stops at the first clip that is not delivered.
     const voice = root.querySelector('[data-action="genvoice"]');
+
+    /**
+     * Builds the question that confirms a voiceover run, asking LMS Labs for each clip's price first
+     * when free remakes are on.
+     *
+     * @param {Array} clips the [sceneid, index] pairs to make
+     * @param {Number} each the usual credits for one clip
+     * @param {Map} prices filled with each clip's quoted price
+     * @returns {Promise<String|null>} the question, or null when the prices could not be fetched
+     */
+    const voiceQuestion = async(clips, each, prices) => {
+        let question = '';
+        if (voice.dataset.remakes === '1' && clips.length) {
+            voice.disabled = true;
+            const label = voice.querySelector('span');
+            const before = label.textContent;
+            label.textContent = S.voice_quoting;
+            try {
+                const quotes = await Ajax.call([{methodname: 'mod_aisoftskills_quote_voices',
+                    args: {clips: clips.map(([sceneid, index]) => ({sceneid, index}))}}], true, true, false, 120000)[0];
+                quotes.forEach((q) => prices.set(q.sceneid + ':' + q.index, q.credits));
+            } catch (err) {
+                Notification.exception(err);
+                voice.disabled = false;
+                label.textContent = before;
+                return null;
+            }
+            voice.disabled = false;
+            label.textContent = before;
+            const paid = clips.filter(([s, i]) => prices.get(s + ':' + i) !== 0).length;
+            const free = clips.length - paid;
+            const parts = [];
+            if (paid) {
+                parts.push(fmt(paid === 1 ? S.voice_confirm_newone : S.voice_confirm_new, {paid, each, credits: paid * each}));
+            }
+            if (free) {
+                parts.push(fmt(free === 1 ? S.voice_confirm_freeone : S.voice_confirm_free, free));
+            }
+            question = fmt(clips.length === 1 ? S.voice_confirm_headone : S.voice_confirm_head, clips.length) + ' '
+                + parts.join(' ') + ' ' + S.voice_confirm_note;
+        } else if (ownvoices) {
+            question = fmt(S.byok_voice_confirm, clips.length);
+        } else {
+            question = fmt(S.voice_confirm, {count: clips.length, credits: clips.length * each, each});
+        }
+        return question;
+    };
+
     if (voice) {
         voice.addEventListener('click', async() => {
             const clips = voice.dataset.clips.split(',').filter((v) => v !== '').map((v) => v.split(':').map(Number));
             const each = parseInt(voice.dataset.credits, 10);
             // With free remakes, each clip's current price comes from LMS Labs first (free) and is its ceiling.
             const prices = new Map();
-            let question = '';
-            if (voice.dataset.remakes === '1' && clips.length) {
-                voice.disabled = true;
-                const label = voice.querySelector('span');
-                const before = label.textContent;
-                label.textContent = S.voice_quoting;
-                try {
-                    const quotes = await Ajax.call([{methodname: 'mod_aisoftskills_quote_voices',
-                        args: {clips: clips.map(([sceneid, index]) => ({sceneid, index}))}}], true, true, false, 120000)[0];
-                    quotes.forEach((q) => prices.set(q.sceneid + ':' + q.index, q.credits));
-                } catch (err) {
-                    Notification.exception(err);
-                    voice.disabled = false;
-                    label.textContent = before;
-                    return;
-                }
-                voice.disabled = false;
-                label.textContent = before;
-                const paid = clips.filter(([s, i]) => prices.get(s + ':' + i) !== 0).length;
-                const free = clips.length - paid;
-                const parts = [];
-                if (paid) {
-                    parts.push(fmt(paid === 1 ? S.voice_confirm_newone : S.voice_confirm_new, {paid, each, credits: paid * each}));
-                }
-                if (free) {
-                    parts.push(fmt(free === 1 ? S.voice_confirm_freeone : S.voice_confirm_free, free));
-                }
-                question = fmt(clips.length === 1 ? S.voice_confirm_headone : S.voice_confirm_head, clips.length) + ' '
-                    + parts.join(' ') + ' ' + S.voice_confirm_note;
-            } else if (ownvoices) {
-                question = fmt(S.byok_voice_confirm, clips.length);
-            } else {
-                question = fmt(S.voice_confirm, {count: clips.length, credits: clips.length * each, each});
+            const question = await voiceQuestion(clips, each, prices);
+            if (question === null) {
+                return;
             }
             if (!clips.length || !await confirm(question)) {
                 return;

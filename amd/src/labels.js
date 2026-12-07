@@ -95,13 +95,13 @@ const open = async(btn) => {
             added.push(p.text);
         });
     }
-    const body = el('div', {class: 'ss-labeleditor'});
-    body.append(el('p', {class: 'ss-mini', text: S.labels_help}));
+    const body = el('div', {'class': 'ss-labeleditor'});
+    body.append(el('p', {'class': 'ss-mini', text: S.labels_help}));
     if (btn.dataset.suggested === '1' && labels.length) {
-        body.append(el('p', {class: 'ss-note', text: S.labels_suggested}));
+        body.append(el('p', {'class': 'ss-note', text: S.labels_suggested}));
     }
     if (added.length) {
-        body.append(el('p', {class: 'ss-note', text: fmt(S.labels_added, added.join(', '))}));
+        body.append(el('p', {'class': 'ss-note', text: fmt(S.labels_added, added.join(', '))}));
     }
     // The scenario, with the names in it marked, so the teacher can check who is who.
     const names = [...new Set(labels.map((l) => person(l.text)).concat(people.map((p) => person(p.text))))]
@@ -122,20 +122,20 @@ const open = async(btn) => {
         return node;
     };
     if (scenario.context || (scenario.lines || []).length) {
-        const box = el('details', {class: 'ss-labelscenario', open: 'open'}, [el('summary', {text: S.labels_scenario})]);
+        const box = el('details', {'class': 'ss-labelscenario', open: 'open'}, [el('summary', {text: S.labels_scenario})]);
         if (scenario.speaker) {
-            box.append(el('p', {class: 'ss-mini', text: scenario.speaker}));
+            box.append(el('p', {'class': 'ss-mini', text: scenario.speaker}));
         }
         if (scenario.context) {
             box.append(el('p', {}, [marked(scenario.context)]));
         }
-        (scenario.lines || []).forEach((l) => box.append(el('p', {class: 'ss-labelscenario-line'},
+        (scenario.lines || []).forEach((l) => box.append(el('p', {'class': 'ss-labelscenario-line'},
             [el('strong', {}, [marked(l.speaker)]), document.createTextNode(' '), marked(l.line)])));
         body.append(box);
     }
-    const stage = el('div', {class: 'ss-labeleditor-stage'}, [el('img', {src: btn.dataset.image, alt: '', draggable: 'false'})]);
-    const list = el('div', {class: 'ss-labeleditor-list'});
-    const add = el('button', {type: 'button', class: 'ss-btn ss-btn-ghost ss-btn-sm', text: S.label_add});
+    const stage = el('div', {'class': 'ss-labeleditor-stage'}, [el('img', {src: btn.dataset.image, alt: '', draggable: 'false'})]);
+    const list = el('div', {'class': 'ss-labeleditor-list'});
+    const add = el('button', {type: 'button', 'class': 'ss-btn ss-btn-ghost ss-btn-sm', text: S.label_add});
     body.append(stage, list, add);
 
     const draw = () => {
@@ -143,7 +143,7 @@ const open = async(btn) => {
         list.replaceChildren();
         labels.forEach((label, i) => {
             // The label on the picture: drag it, or move it with the arrow keys.
-            const pin = el('span', {class: 'ss-namelabel is-draggable' + (label.you ? ' is-you' : ''), tabindex: '0',
+            const pin = el('span', {'class': 'ss-namelabel is-draggable' + (label.you ? ' is-you' : ''), tabindex: '0',
                 role: 'button', 'aria-label': label.text || S.label_text, dir: 'auto', text: label.text || '…'});
             pin.style.left = `${label.x}%`;
             pin.style.top = `${label.y}%`;
@@ -178,7 +178,7 @@ const open = async(btn) => {
             stage.append(pin);
 
             // Its row: text, voice, learner, remove.
-            const text = el('input', {type: 'text', class: 'form-control form-control-sm', maxlength: '60',
+            const text = el('input', {type: 'text', 'class': 'form-control form-control-sm', maxlength: '60',
                 value: label.text, 'aria-label': S.label_text, dir: 'auto'});
             text.addEventListener('input', () => {
                 label.text = text.value;
@@ -198,14 +198,18 @@ const open = async(btn) => {
                 }
                 return option;
             }));
-            const voice = el('select', {class: 'custom-select form-select form-select-sm', 'aria-label': S.label_voice}, [
+            const voice = el('select', {'class': 'custom-select form-select form-select-sm', 'aria-label': S.label_voice}, [
                 auto('', S.label_unknownvoice), auto('f', S.label_female), auto('m', S.label_male),
                 group('f', S.label_voices_female), group('m', S.label_voices_male)]);
             voice.value = voiceValue(label);
             voice.addEventListener('change', () => {
                 const value = voice.value;
                 label.voice = value.startsWith('v:') ? value.slice(2) : '';
-                label.gender = label.voice ? (GENDERS.f.includes(label.voice) ? 'f' : 'm') : value;
+                if (label.voice) {
+                    label.gender = GENDERS.f.includes(label.voice) ? 'f' : 'm';
+                } else {
+                    label.gender = value;
+                }
                 warnSame();
             });
             const you = el('input', {type: 'radio', name: 'ss-label-you', id: `ss-label-you-${i}`});
@@ -216,23 +220,23 @@ const open = async(btn) => {
                 });
                 draw();
             });
-            const remove = el('button', {type: 'button', class: 'ss-iconbtn', title: S.label_remove,
+            const remove = el('button', {type: 'button', 'class': 'ss-iconbtn', title: S.label_remove,
                 'aria-label': S.label_remove}, []);
             remove.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
             remove.addEventListener('click', () => {
                 labels.splice(i, 1);
                 draw();
             });
-            list.append(el('div', {class: 'ss-labelrow', 'data-row': String(i)}, [text, voice,
-                el('label', {class: 'ss-labelrow-you', for: `ss-label-you-${i}`}, [you, el('span', {text: S.label_youlearner})]),
-                remove]));
+            const youlabel = el('label', {'class': 'ss-labelrow-you', 'for': `ss-label-you-${i}`},
+                [you, el('span', {text: S.label_youlearner})]);
+            list.append(el('div', {'class': 'ss-labelrow', 'data-row': String(i)}, [text, voice, youlabel, remove]));
         });
         add.disabled = labels.length >= MAX;
         warnSame();
     };
 
     // Two people in this scene with the same voice would sound alike: say so (saving is still allowed).
-    const note = el('p', {class: 'ss-note ss-labelvoice-note', role: 'status', hidden: 'hidden'});
+    const note = el('p', {'class': 'ss-note ss-labelvoice-note', role: 'status', hidden: 'hidden'});
     list.after(note);
     const warnSame = () => {
         const heard = labels.map((l) => l.voice || (l.resolved && l.start === voiceValue(l) ? l.resolved : ''));
@@ -247,7 +251,7 @@ const open = async(btn) => {
     });
     draw();
 
-    const save = el('button', {type: 'button', class: 'btn btn-primary', text: S.labels_save});
+    const save = el('button', {type: 'button', 'class': 'btn btn-primary', text: S.labels_save});
     const modal = await Modal.create({title: fmt(S.labels_dialog, btn.dataset.title), body, footer: save, large: true,
         removeOnClose: true, show: true});
     save.addEventListener('click', async() => {

@@ -20,6 +20,7 @@ use mod_aisoftskills\completion\custom_completion;
 use mod_aisoftskills\local\learning;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(custom_completion::class)]
 /**
  * Custom completion rule tests.
  *
@@ -29,7 +30,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisoftskills\completion\custom_completion
  */
-#[CoversClass(custom_completion::class)]
 final class completion_test extends \advanced_testcase {
     /**
      * The activity is complete once an attempt with every scene is finished.

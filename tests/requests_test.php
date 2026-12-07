@@ -20,6 +20,8 @@ use mod_aisoftskills\local\ai\lmslabs;
 use mod_aisoftskills\local\ai\requests;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(requests::class)]
+#[CoversClass(lmslabs::class)]
 /**
  * Tests for stored LMS Labs requests: scene drafts (24-hour replay) and pictures (no replay). No network.
  *
@@ -30,8 +32,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @covers     \mod_aisoftskills\local\ai\requests
  * @covers     \mod_aisoftskills\local\ai\lmslabs
  */
-#[CoversClass(requests::class)]
-#[CoversClass(lmslabs::class)]
 final class requests_test extends \advanced_testcase {
     /** @var \stdClass */
     protected $instance;
@@ -102,7 +102,7 @@ final class requests_test extends \advanced_testcase {
     /**
      * A complete draft (9 Oct 2026 contract): who the learner is, the question and three responses.
      *
-     * @param array $options replacement responses, or null for the documented example
+     * @param array|null $options replacement responses, or null for the documented example
      * @return array
      */
     protected function complete_draft(?array $options = null): array {

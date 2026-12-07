@@ -19,6 +19,7 @@ namespace mod_aisoftskills;
 use mod_aisoftskills\local\labels;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(labels::class)]
 /**
  * Tests for name labels on scene pictures.
  *
@@ -28,7 +29,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisoftskills\local\labels
  */
-#[CoversClass(labels::class)]
 final class labels_test extends \advanced_testcase {
     /**
      * Labels are cleaned: text required, positions kept inside the picture, one learner at most, six at most.

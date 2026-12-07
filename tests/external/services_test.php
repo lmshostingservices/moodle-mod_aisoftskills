@@ -19,6 +19,14 @@ namespace mod_aisoftskills\external;
 use core_external\external_api;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(start_attempt::class)]
+#[CoversClass(choose_option::class)]
+#[CoversClass(finish_attempt::class)]
+#[CoversClass(import_lesson::class)]
+#[CoversClass(generate_image::class)]
+#[CoversClass(draft_scene::class)]
+#[CoversClass(check_request::class)]
+#[CoversClass(dismiss_request::class)]
 /**
  * Web service permission and behaviour tests.
  *
@@ -35,14 +43,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @covers     \mod_aisoftskills\external\check_request
  * @covers     \mod_aisoftskills\external\dismiss_request
  */
-#[CoversClass(start_attempt::class)]
-#[CoversClass(choose_option::class)]
-#[CoversClass(finish_attempt::class)]
-#[CoversClass(import_lesson::class)]
-#[CoversClass(generate_image::class)]
-#[CoversClass(draft_scene::class)]
-#[CoversClass(check_request::class)]
-#[CoversClass(dismiss_request::class)]
 final class services_test extends \advanced_testcase {
     /** @var array */
     protected $u = [];

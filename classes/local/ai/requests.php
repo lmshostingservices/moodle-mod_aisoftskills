@@ -193,6 +193,7 @@ class requests {
      * @param int $userid
      * @param stdClass $scene
      * @param int $index clip number in the scene's playing order
+     * @param int|null $maxcredits 0 when the clip must not cost credits, otherwise null for the normal clip price
      * @return stdClass the stored request
      */
     public static function start_voice(

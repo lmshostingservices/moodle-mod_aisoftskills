@@ -23,6 +23,7 @@ use mod_aisoftskills\local\manager;
 use mod_aisoftskills\local\voiceover;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(voiceover::class)]
 /**
  * Tests for voiceover: voices that follow the name labels, what is read, clips and the stored, charged request.
  * No network: the LMS Labs catalogue and speech route are faked.
@@ -33,7 +34,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_aisoftskills\local\voiceover
  */
-#[CoversClass(voiceover::class)]
 final class voiceover_test extends \advanced_testcase {
     /** @var \stdClass */
     protected $instance;
