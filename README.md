@@ -81,7 +81,7 @@ Scene content is written in the language chosen for the activity and shown with 
   - The settings page shows which pair is in use.
 - The API key stays on the server. It is never sent to the browser, put in URLs or logged.
 - **Scene drafting without LMS Labs:** the copy-and-paste prompt for any AI assistant is still available.
-- **AI voiceover** (off by default): `GET /api/moodle/ai-softskills/speech/capabilities` (free, cached for an hour) and `POST /api/moodle/ai-softskills/speech/tts` with `{text, locale, speed, voice}`, one MP3 clip of at most 200 characters per request, stored and never resent automatically like pictures. Playing clips costs nothing and learner pages never call LMS Labs. Each delivered clip costs 2 credits. The routes are live at LMS Labs; a site administrator switches voiceover on in the plugin settings.
+- **AI voiceover** (on by default for new sites; existing sites keep their setting): `GET /api/moodle/ai-softskills/speech/capabilities` (free, cached for an hour) and `POST /api/moodle/ai-softskills/speech/tts` with `{text, locale, speed, voice}`, one MP3 clip of at most 200 characters per request, stored and never resent automatically like pictures. Playing clips costs nothing and learner pages never call LMS Labs. Each delivered clip costs 2 credits. The routes are live at LMS Labs; a site administrator switches voiceover on in the plugin settings.
 
 ## Bring your own AI
 

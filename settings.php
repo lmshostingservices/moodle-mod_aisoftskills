@@ -61,12 +61,13 @@ if ($ADMIN->fulltree) {
         get_string('aiimages_desc', $component),
         1
     ));
-    // Off by default: an administrator switches voiceover on (LMS Labs charges 2 credits per clip).
+    // On by default for new sites (LMS Labs charges 2 credits per clip, made only when a teacher asks or AI Course
+    // Builder builds with pictures and voiceover). Existing sites keep their own choice.
     $settings->add(new admin_setting_configcheckbox(
         "$component/aivoice",
         get_string('aivoice', $component),
         get_string('aivoice_desc', $component, \mod_aisoftskills\local\ai\lmslabs::VOICE_CREDITS),
-        0
+        1
     ));
     $voicetypes = [];
     foreach (\mod_aisoftskills\local\voiceover::VOICETYPES as $type) {
